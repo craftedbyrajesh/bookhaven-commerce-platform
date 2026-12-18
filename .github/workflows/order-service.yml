@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKER_IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/bookhaven-order-service
 
     defaults:
@@ -47,9 +48,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and Publish Docker Image
-        if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Verify Docker image configuration
         run: |
-          ./mvnw -pl order-service spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=$DOCKER_IMAGE_NAME
-          echo "Pushing the image $DOCKER_IMAGE_NAME to Docker Hub..."
-          docker push $DOCKER_IMAGE_NAME
+          echo "Docker Hub username is configured: ${{ env.DOCKERHUB_USERNAME != '' }}"
+          echo "Docker image name: $DOCKER_IMAGE_NAME"
+          echo "Maven environment variable:"
+          printenv DOCKERHUB_USERNAME

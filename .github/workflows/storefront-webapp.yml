@@ -1,4 +1,3 @@
-
 name: BookHaven Storefront Webapp
 
 on:
@@ -18,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKER_IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/bookhaven-storefront-webapp
 
     defaults:
@@ -50,6 +50,6 @@ jobs:
       - name: Build and Publish Docker Image
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
-          ./mvnw -pl storefront-webapp spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=$DOCKER_IMAGE_NAME
+          ./mvnw -pl storefront-webapp spring-boot:build-image -DskipTests -DdockerImageName="$DOCKER_IMAGE_NAME"
           echo "Pushing the image $DOCKER_IMAGE_NAME to Docker Hub..."
-          docker push $DOCKER_IMAGE_NAME
+          docker push "$DOCKER_IMAGE_NAME"

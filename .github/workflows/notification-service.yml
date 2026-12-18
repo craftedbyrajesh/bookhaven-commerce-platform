@@ -49,6 +49,8 @@ jobs:
 
       - name: Build and Publish Docker Image
         if: ${{ github.ref == 'refs/heads/main' }}
+        env:
+          BP_SPRING_CLOUD_BINDINGS_DISABLED: 'true'
         run: |
           ./mvnw -pl notification-service spring-boot:build-image -DskipTests -DdockerImageName="$DOCKER_IMAGE_NAME"
           echo "Pushing the image $DOCKER_IMAGE_NAME to Docker Hub..."
